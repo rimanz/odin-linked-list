@@ -1,14 +1,14 @@
 # Odin Linked List
 
-An [assignment](https://www.theodinproject.com/lessons/javascript-linked-lists) given by [The Odin Project](https://www.theodinproject.com/) to practice implement a linked list.
+An implementation of a singly linked list created as an exercise for [The Odin Project](https://www.theodinproject.com/lessons/javascript-linked-lists).
 
 ## Overview
 
-This repository contains small algorithm implementations and corresponding Jest tests. It's intended as a learning/practicing recursion.
+This repository contains a small, focused implementation of a `LinkedList` class (ES module) and a lightweight test setup using Jest. It's intended for learning data structures and practicing JavaScript.
 
 ## Prerequisites
 
-- Node.js (v12+ recommended)
+- Node.js (v14+ recommended)
 - npm (bundled with Node.js)
 
 ## Quick Start
@@ -48,18 +48,64 @@ npm test -- --coverage
 
 ```
 babel.config.js
+main.js
 package.json
 src/
-
-tests/
-
+	linked-list.js
+	linked-list.test.js
 ```
 
-## Implemented Functions
+## Usage
 
-## Usage Examples
+Import the `LinkedList` class and use its methods:
+
+```js
+import LinkedList from "./src/linked-list.js";
+
+const list = new LinkedList();
+list.append(1);
+list.append(2);
+list.prepend(0);
+console.log(list.size()); // 3
+console.log(list.toString()); // ( 0 ) -> ( 1 ) -> ( 2 ) -> null
+
+console.log(list.at(1).value); // 1
+console.log(list.contains(2)); // true
+console.log(list.findIndex(2)); // 2
+
+list.pop(); // removes head (0)
+console.log(list.toString()); // ( 1 ) -> ( 2 ) -> null
+
+// insertAt and removeAt are supported as well
+// list.insertAt(1, 'a', 'b');
+// list.removeAt(2);
+```
+
+Note: `linked-list.js` is exported as an ES module (`export default class LinkedList`).
+
+## API
+
+- `new LinkedList()` — create an empty list
+- `head()` — returns the head node (or `undefined` if empty)
+- `tail()` — returns the tail node (or `undefined` if empty)
+- `append(value)` — add a value to the end
+- `prepend(value)` — add a value to the start
+- `size()` — returns the number of nodes
+- `at(index)` — returns the node at `index` (0-based)
+- `pop()` — remove and return the head node
+- `contains(value)` — returns `true` if a node with `value` exists
+- `findIndex(value)` — returns the index of the node with `value` or `-1`
+- `toString()` — returns a string representation like `( 1 ) -> ( 2 ) -> null`
+- `insertAt(index, ...values)` — insert one or more values starting at `index`
+- `removeAt(index)` — remove and return the node at `index`
 
 ## Tests
+
+Tests are run with Jest. See the `test` script in `package.json`.
+
+```bash
+npm test
+```
 
 ## Contributing
 
