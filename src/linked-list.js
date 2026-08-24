@@ -1,6 +1,8 @@
 export default class LinkedList {
   constructor() {
     this.headNode = null;
+    this.tailNode = null;
+    this.itemCount = 0;
   }
 
   head() {
@@ -8,18 +10,7 @@ export default class LinkedList {
   }
 
   tail() {
-    let current;
-
-    if (this.headNode) {
-      // The list isn't empty
-      current = this.headNode;
-
-      while (current.next) {
-        current = current.next;
-      }
-    }
-
-    return current;
+    if (this.tailNode) return this.tailNode;
   }
 
   append(value) {
@@ -28,10 +19,14 @@ export default class LinkedList {
 
     if (currentTail) {
       currentTail.next = newTail;
+      this.tailNode = newTail;
     } else {
-      // The list was empty
+      // In case the list was empty
       this.headNode = newTail;
+      this.tailNode = newTail;
     }
+
+    this.itemCount++;
   }
 
   prepend(value) {
@@ -40,18 +35,11 @@ export default class LinkedList {
 
     this.headNode = newHead;
     this.headNode.next = currentHead;
+    this.itemCount++;
   }
 
   size() {
-    let count = 0;
-    let current = this.headNode;
-
-    while (current) {
-      count++;
-      current = current.next;
-    }
-
-    return count;
+    return this.itemCount;
   }
 
   at(index) {
@@ -71,6 +59,7 @@ export default class LinkedList {
     if (this.headNode) {
       deletedNode = this.headNode;
       this.headNode = deletedNode.next;
+      this.itemCount--;
     }
 
     return deletedNode;
@@ -119,12 +108,12 @@ export default class LinkedList {
   }
 
   insertAt(index, ...values) {
-    if (index < 0 || index >= this.size()) {
-      throw new RangeError();
+    if (index < 0 || index > this.size()) {
+      throw new RangeError("your index is out of range!");
     } else if (index === 0) {
-      values.toReversed().forEach((value) => {
-        this.prepend(value);
-      });
+      values.toReversed().forEach((v) => this.prepend(v));
+    } else if (index === this.size) {
+      values.toReversed().forEach((v) => this.append(v));
     } else {
       let prevNode = this.at(index - 1);
       const nextNode = prevNode.next;
@@ -133,6 +122,7 @@ export default class LinkedList {
         const newNode = new Node(value);
         prevNode.next = newNode;
         prevNode = newNode;
+        this.itemCount++;
       });
 
       prevNode.next = nextNode;
@@ -141,7 +131,7 @@ export default class LinkedList {
 
   removeAt(index) {
     if (index < 0 || index >= this.size()) {
-      throw new RangeError();
+      throw new RangeError("your index is out of range!");
     } else if (index === 0) {
       return this.pop();
     } else {
@@ -149,6 +139,7 @@ export default class LinkedList {
       const deletedNode = this.at(index);
 
       previousNode.next = deletedNode.next;
+      this.itemCount--;
       return deletedNode;
     }
   }
